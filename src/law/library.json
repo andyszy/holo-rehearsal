@@ -188,6 +188,16 @@
   ],
   "LAWS/natural/building.md": [
    {
+    "hash": "20f46771f62c06feec01fe0033b0e742f0e83c22",
+    "date": "2026-12-14T16:57:43-10:00",
+    "subject": "Sites: a site standing offshore may have a radius of up to 85 m (Petition 8)"
+   },
+   {
+    "hash": "6dda43ceea18acf795fc017aa78dba0282b98169",
+    "date": "2026-12-14T16:45:37-10:00",
+    "subject": "Building: a thing standing offshore may be up to 120 m across (Petition 8)"
+   },
+   {
     "hash": "9f72070d16fe752c549dfde9111a94dee5b4d8b6",
     "date": "2026-12-14T03:40:45-10:00",
     "subject": "Building API: close the holes the security review found"

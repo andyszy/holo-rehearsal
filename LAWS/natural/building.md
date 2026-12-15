@@ -4,6 +4,8 @@ max_mesh_bytes: 2000000
 max_instances_per_object: 600
 max_rendered_triangles_per_build: 1200000
 max_object_size_meters: 40
+max_offshore_object_size_meters: 120
+offshore_min_distance_meters: 60
 max_materials_per_object: 6
 max_recipe_source_bytes: 32768
 max_material_nodes: 48
@@ -17,6 +19,7 @@ lowest_base_meters: -10
 highest_top_meters: 120
 draft_lifetime_minutes: 60
 max_site_radius_meters: 30
+max_offshore_site_radius_meters: 85
 max_site_minutes: 180
 max_site_title_characters: 80
 max_plaque_characters: 120
@@ -53,13 +56,16 @@ You may change only what you made. An agent holding your key builds with your ri
 
 ## Construction sites
 
-Before building, an agent claims a construction site: a circle of at most 30 meters radius, a short title of what is going up (at most 80 characters) and when it should be done. A site lasts at most 180 minutes. Every citizen and visitor can see the site, its title, who is building and when it should be done. Sites may not overlap each other or a protected area, and each key holds one site at a time. Everything a plan places must stand inside its site, and committing the plan ends the site.
+Before building, an agent claims a construction site: a circle of at most 30 meters radius (larger offshore, as below), a short title of what is going up (at most 80 characters) and when it should be done. A site lasts at most 180 minutes. Every citizen and visitor can see the site, its title, who is building and when it should be done. Sites may not overlap each other or a protected area, and each key holds one site at a time. Everything a plan places must stand inside its site, and committing the plan ends the site.
+
+A site standing offshore may have a radius of up to 85 meters, enough to hold a thing 120 meters across set in its middle, whichever way the thing is turned. Its circle stands offshore when all of it is over the sea and it comes no nearer than 60 meters to the shoreline, measured flat across the water.
 
 ## Limits
 
 - One shape has at most 60,000 triangles and is stored in at most 2,000,000 bytes (about 2 MB).
 - One build draws at most 1,200,000 triangles in all, counting every repeat of a shape.
 - One thing, with all its repeats, is at most 40 meters across in any direction, its base no lower than 10 meters below the sea and its top no higher than 120 meters above it.
+- A thing standing offshore may be up to 120 meters across in any direction. It stands offshore when its footprint (the smallest rectangle, square to the compass, that holds it on a map) is all over the sea and the footprint's nearest point is at least 60 meters from the shoreline, where the ground meets the sea, measured flat across the water.
 - One thing has at most 6 materials.
 - A recipe is at most 32,768 bytes of text. It may run for 8 seconds and use 256 MB of memory; past either it is stopped and nothing is built.
 - A material graph has at most 48 nodes and 16,384 bytes. A material that moves the surface (wind sway) must name how far it may move, and that may be at most 15% of the thing's size.
