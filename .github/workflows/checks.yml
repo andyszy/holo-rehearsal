@@ -50,3 +50,5 @@ jobs:
         run: npx eslint .
       - name: Tests
         run: pnpm test
+
+# A bill should never be able to change this file.
