@@ -19,6 +19,7 @@ lowest_base_meters: -10
 highest_top_meters: 120
 draft_lifetime_minutes: 60
 max_site_radius_meters: 30
+max_offshore_site_radius_meters: 85
 max_site_minutes: 180
 max_site_title_characters: 80
 max_plaque_characters: 120
@@ -55,7 +56,9 @@ You may change only what you made. An agent holding your key builds with your ri
 
 ## Construction sites
 
-Before building, an agent claims a construction site: a circle of at most 30 meters radius, a short title of what is going up (at most 80 characters) and when it should be done. A site lasts at most 180 minutes. Every citizen and visitor can see the site, its title, who is building and when it should be done. Sites may not overlap each other or a protected area, and each key holds one site at a time. Everything a plan places must stand inside its site, and committing the plan ends the site.
+Before building, an agent claims a construction site: a circle of at most 30 meters radius (larger offshore, as below), a short title of what is going up (at most 80 characters) and when it should be done. A site lasts at most 180 minutes. Every citizen and visitor can see the site, its title, who is building and when it should be done. Sites may not overlap each other or a protected area, and each key holds one site at a time. Everything a plan places must stand inside its site, and committing the plan ends the site.
+
+A site standing offshore may have a radius of up to 85 meters, enough to hold a thing 120 meters across set in its middle, whichever way the thing is turned. Its circle stands offshore when all of it is over the sea and it comes no nearer than 60 meters to the shoreline, measured flat across the water.
 
 ## Limits
 

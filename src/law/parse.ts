@@ -181,6 +181,7 @@ export function lawFrom(files: LawFiles): Law {
     highestTopMeters: num(b, "highest_top_meters", bf, true),
     draftLifetimeMinutes: num(b, "draft_lifetime_minutes", bf, true),
     maxSiteRadiusMeters: num(b, "max_site_radius_meters", bf, true),
+    maxOffshoreSiteRadiusMeters: num(b, "max_offshore_site_radius_meters", bf, true),
     maxSiteMinutes: num(b, "max_site_minutes", bf, true),
     maxSiteTitleCharacters: num(b, "max_site_title_characters", bf, true),
     maxPlaqueCharacters: num(b, "max_plaque_characters", bf, true),
@@ -197,6 +198,9 @@ export function lawFrom(files: LawFiles): Law {
     maxLiveSites: num(b, "max_live_sites", bf, true),
   };
   new RegExp(building.plaqueCharacters);
+  if (building.maxOffshoreSiteRadiusMeters < building.maxSiteRadiusMeters) {
+    throw new Error(`LAWS/${bf}: "max_offshore_site_radius_meters" must be at least "max_site_radius_meters"`);
+  }
   if (building.maxOffshoreObjectSizeMeters < building.maxObjectSizeMeters) {
     throw new Error(`LAWS/${bf}: "max_offshore_object_size_meters" must be at least "max_object_size_meters"`);
   }

@@ -106,6 +106,8 @@ export interface BuildingLaw {
   highestTopMeters: number;
   draftLifetimeMinutes: number;
   maxSiteRadiusMeters: number;
+  /** How large a construction site standing offshore may be, radius in metres. */
+  maxOffshoreSiteRadiusMeters: number;
   maxSiteMinutes: number;
   maxSiteTitleCharacters: number;
   maxPlaqueCharacters: number;
