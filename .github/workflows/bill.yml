@@ -60,7 +60,7 @@ jobs:
           repository: ${{ github.repository_owner }}/holo-sovereign
           # The sovereign's review program at one full commit. Change it only
           # by a pull request to main that the sovereign merges himself.
-          ref: 08f0d83f4af1dd1f4f3143f0a6895785a5daf368
+          ref: 908b1b3ab0f88cb124188601469f7f8e3e2eaea6
           token: ${{ steps.sovereign-token.outputs.token }}
           persist-credentials: false
           path: sovereign
