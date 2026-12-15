@@ -89,6 +89,10 @@ export interface BuildingLaw {
   maxInstancesPerObject: number;
   maxRenderedTrianglesPerBuild: number;
   maxObjectSizeMeters: number;
+  /** How large a thing standing offshore may be, metres across. */
+  maxOffshoreObjectSizeMeters: number;
+  /** How far from the shoreline, measured flat, every part of a thing must stand to count as offshore, metres. */
+  offshoreMinDistanceMeters: number;
   maxMaterialsPerObject: number;
   maxRecipeSourceBytes: number;
   maxMaterialNodes: number;

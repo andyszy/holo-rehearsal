@@ -9,6 +9,7 @@ import type { BuildingLaw, ProtectedThing } from "../law/types";
 import type { MaterialGraph } from "./materials";
 import { validateGraph } from "./materials";
 import { type HookCall, type Instance, type Plaque, type Refusal, type Vec3, lawKey, plaqueCorners, worldBounds, worldPoints } from "./plan";
+import { isOffshore } from "./shore";
 
 /** What the server measured of one evaluated mesh. */
 export interface MeasuredMesh {
@@ -220,11 +221,25 @@ export function checkPlacements(input: PlacementInput): PlacementResult {
     rendered += renderedTriangles;
 
     const biggest = Math.max(...size);
+    // Offshore (every part of its footprint over the sea and far enough from the shoreline) a thing may be larger.
+    // The shoreline is looked up only for a thing over the ordinary limit.
     if (!(biggest <= law.maxObjectSizeMeters + 1e-6)) {
-      r("TOO_BIG", `This object is ${biggest.toFixed(2)} m across; the law allows ${law.maxObjectSizeMeters} m.`, lawKey("max_object_size_meters"), {
-        size,
-        limit: law.maxObjectSizeMeters,
-      });
+      const nearLimit = law.offshoreMinDistanceMeters;
+      const offshore = isOffshore(bounds.min[0], bounds.min[2], bounds.max[0], bounds.max[2], nearLimit);
+      if (offshore && !(biggest <= law.maxOffshoreObjectSizeMeters + 1e-6)) {
+        r("TOO_BIG", `This object is ${biggest.toFixed(2)} m across; offshore the law allows ${law.maxOffshoreObjectSizeMeters} m.`, lawKey("max_offshore_object_size_meters"), {
+          size,
+          limit: law.maxOffshoreObjectSizeMeters,
+          offshore: true,
+        });
+      } else if (!offshore) {
+        r(
+          "TOO_BIG",
+          `This object is ${biggest.toFixed(2)} m across; the law allows ${law.maxObjectSizeMeters} m. A thing standing offshore, all of it over the sea and at least ${nearLimit} m from the shoreline, may be up to ${law.maxOffshoreObjectSizeMeters} m.`,
+          lawKey("max_object_size_meters"),
+          { size, limit: law.maxObjectSizeMeters, offshore: false, offshoreLimit: law.maxOffshoreObjectSizeMeters, offshoreMinDistance: nearLimit },
+        );
+      }
     }
     if (!(bounds.min[1] >= law.lowestBaseMeters)) {
       r("TOO_LOW", `Its base is at ${bounds.min[1].toFixed(2)} m; the law allows ${law.lowestBaseMeters} m at lowest.`, lawKey("lowest_base_meters"), {

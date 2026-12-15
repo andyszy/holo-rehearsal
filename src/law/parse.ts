@@ -166,6 +166,8 @@ export function lawFrom(files: LawFiles): Law {
     maxInstancesPerObject: num(b, "max_instances_per_object", bf, true),
     maxRenderedTrianglesPerBuild: num(b, "max_rendered_triangles_per_build", bf, true),
     maxObjectSizeMeters: num(b, "max_object_size_meters", bf, true),
+    maxOffshoreObjectSizeMeters: num(b, "max_offshore_object_size_meters", bf, true),
+    offshoreMinDistanceMeters: num(b, "offshore_min_distance_meters", bf, true),
     maxMaterialsPerObject: num(b, "max_materials_per_object", bf, true),
     maxRecipeSourceBytes: num(b, "max_recipe_source_bytes", bf, true),
     maxMaterialNodes: num(b, "max_material_nodes", bf, true),
@@ -195,6 +197,9 @@ export function lawFrom(files: LawFiles): Law {
     maxLiveSites: num(b, "max_live_sites", bf, true),
   };
   new RegExp(building.plaqueCharacters);
+  if (building.maxOffshoreObjectSizeMeters < building.maxObjectSizeMeters) {
+    throw new Error(`LAWS/${bf}: "max_offshore_object_size_meters" must be at least "max_object_size_meters"`);
+  }
 
   const pf = "civil/protected.md";
   const rawProtected = fileData(files, pf).protected;
