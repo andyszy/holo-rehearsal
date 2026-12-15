@@ -130,6 +130,16 @@
   ],
   "LAWS/civil/protected.md": [
    {
+    "hash": "1c198c844c50cbc29898bc76bc9be3e3b63d5f9a",
+    "date": "2026-12-14T17:54:53-10:00",
+    "subject": "Bill for petition 7: only the tree change"
+   },
+   {
+    "hash": "fbbdf5117ab6eb277870806ab376db70d14b2bec",
+    "date": "2026-12-14T17:41:20-10:00",
+    "subject": "Bill for petition 7: playgrounds by the monkeypod; sites last 240 minutes"
+   },
+   {
     "hash": "9c90c0e859f847db0cf431a02d08fc174d898890",
     "date": "2026-12-14T03:47:40-10:00",
     "subject": "Monkeypod: keep 26 m clear so the keeper's site holds the whole tree; bench can include what is built (?live=1)"
@@ -188,14 +198,19 @@
   ],
   "LAWS/natural/building.md": [
    {
-    "hash": "20f46771f62c06feec01fe0033b0e742f0e83c22",
-    "date": "2026-12-14T16:57:43-10:00",
-    "subject": "Sites: a site standing offshore may have a radius of up to 85 m (Petition 8)"
+    "hash": "1c198c844c50cbc29898bc76bc9be3e3b63d5f9a",
+    "date": "2026-12-14T17:54:53-10:00",
+    "subject": "Bill for petition 7: only the tree change"
    },
    {
-    "hash": "6dda43ceea18acf795fc017aa78dba0282b98169",
-    "date": "2026-12-14T16:45:37-10:00",
-    "subject": "Building: a thing standing offshore may be up to 120 m across (Petition 8)"
+    "hash": "fbbdf5117ab6eb277870806ab376db70d14b2bec",
+    "date": "2026-12-14T17:41:20-10:00",
+    "subject": "Bill for petition 7: playgrounds by the monkeypod; sites last 240 minutes"
+   },
+   {
+    "hash": "b2beeb47c8d2380952528b22dc9b4cc85bf153bc",
+    "date": "2026-12-14T17:02:52-10:00",
+    "subject": "Act: Accepted as a change to natural law: let a thing standing offshore, at… (Petition 8, #2)"
    },
    {
     "hash": "9f72070d16fe752c549dfde9111a94dee5b4d8b6",
